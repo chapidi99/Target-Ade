@@ -370,8 +370,7 @@ return {
               </h1>
 
               <p className="mt-1 text-base text-slate-600">
-                GI-Blutungsrisiko und Dashboard zur Medikationsüberprüfung
-              </p>
+              Dashboard zum GI-Blutungsrisiko und zur Medikationsüberprüfung              </p>
             </div>
           </div>
 
@@ -484,7 +483,7 @@ description="Wählen Sie die zutreffende Option aus, um die Risikobewertung fort
   <Panel>
     <SectionHeader
      
-      title="Nimmt Ihr*e Patient*in mindestens eines der folgenden Medikamente ein?"
+      title="Nimmt Ihr/e Patient*in mindestens eines der folgenden Medikamente ein?"
       description="Bitte geben Sie für jede Medikamentengruppe an, ob sie eingenommen wird."
     />
 
@@ -650,7 +649,7 @@ description="Wählen Sie die zutreffende Option aus, um die Risikobewertung fort
           <button
             type="button"
             onClick={() => setShowNsaidRiskScript(true)}
-            className="block w-full text-left font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900"
+            className="block w-full text-left text-lg font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900"
           >
             Gespräch über NSAR-Risiko
           </button>
@@ -682,7 +681,7 @@ description="Wählen Sie die zutreffende Option aus, um die Risikobewertung fort
 
   {takesNSAIDs === true && nsaidMedicationBoxes.length === 0 && (
     <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500">
-      Arzneimittelbezogene Empfehlungen werden hier angezeigt.
+      
     </div>
   )}
 
@@ -820,7 +819,7 @@ function PatientMaterialsModal({
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">
-              Patientenmaterialien
+              Patient*innenmaterialien
             </h2>
 
             <p className="mt-2 text-lg leading-7 text-slate-600">
@@ -1995,7 +1994,7 @@ firstPublished: "Keine Angabe",
       </p>
       <p className="mt-1">
         Rückenschmerzen, die seit weniger als sechs Wochen bestehen, bei
-        Patienten ohne neurologische Ausfälle.
+        Patient*innen ohne neurologische Ausfälle.
       </p>
     </div>
 
@@ -2004,7 +2003,7 @@ firstPublished: "Keine Angabe",
         Kontraindikationen:
       </p>
       <p className="mt-1">
-        Bei Patienten mit klinischen Anzeichen einer Infektion, einer
+        Bei Patient*innen mit klinischen Anzeichen einer Infektion, einer
         bösartigen Erkrankung und einer Vorgeschichte von Traumata sowie bei
         einer Verschlimmerung oder anhaltenden, ohne Besserung verlaufenden
         Schmerzen sollten spezifische Diagnosen in Betracht gezogen werden.
@@ -2016,7 +2015,7 @@ firstPublished: "Keine Angabe",
         Sicherheit:
       </p>
       <p className="mt-1">
-        Patienten befürchten oft, dass Schmerzen ein Anzeichen für eine
+        Patient*innen befürchten oft, dass Schmerzen ein Anzeichen für eine
         Verschlechterung des Zustands und weitere Schäden sind. Sie brauchen
         möglicherweise die Gewissheit, dass die Schmerzen wahrscheinlich
         nachlassen werden und dass anhaltende Schmerzen wahrscheinlich keine
@@ -2056,7 +2055,7 @@ firstPublished: "Keine Angabe",
         Kontraindikation:
       </p>
       <p className="mt-1">
-        Patienten, bei denen eine schwerwiegende Erkrankung die Ursache für die
+        Patient*innen, bei denen eine schwerwiegende Erkrankung die Ursache für die
         Lendenwirbelsäulenschmerzen ist (Krebs, Fraktur, Infektion,
         Cauda-equina-Syndrom).
       </p>
@@ -2124,7 +2123,7 @@ firstPublished: "Keine Angabe",
         Sicherheit:
       </p>
       <p className="mt-1">
-        Weisen Sie den Patienten an, sich bei Übungen im Stehen an einem Stuhl
+        Weisen Sie den Patient*innen an, sich bei Übungen im Stehen an einem Stuhl
         oder einer Bank abzustützen.
       </p>
     </div>
@@ -2190,7 +2189,7 @@ firstPublished: "2021",
         Indikation:
       </p>
       <p className="mt-1">
-        Patienten mit leichten bis mäßigen Schmerzen aufgrund einer Arthrose
+        Patient*innen mit leichten bis mäßigen Schmerzen aufgrund einer Arthrose
         des ersten Handwurzel-Mittelhandgelenks (CMC-1) an der Daumenbasis oder
         anderen Gelenken der Hand.
       </p>
@@ -2198,9 +2197,9 @@ firstPublished: "2021",
 
     <div>
       <p>
-        Der Zeitpunkt des Tragens hängt davon ab, wann der Patient Schmerzen verspürt
+        Der Zeitpunkt des Tragens hängt davon ab, wann der Patient*in Schmerzen verspürt
         (d. h. bei Belastung, in Ruhe oder beides), von den täglichen
-        Aktivitäten und den Vorlieben des Patienten.
+        Aktivitäten und den Vorlieben des/der Patient*in.
       </p>
     </div>
 
@@ -2439,7 +2438,7 @@ firstPublished: "2021",
         Vorsichtig bei:
       </p>
       <p className="mt-1">
-        Patienten mit Spinalkanalstenose, Problemen im Zusammenhang mit einer
+        Patient*innen mit Spinalkanalstenose, Problemen im Zusammenhang mit einer
         Wirbelsäulenkompensation oder einer Wirbelsäulenverletzung.
       </p>
     </div>
