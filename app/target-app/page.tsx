@@ -351,39 +351,34 @@ return {
   <main className="min-h-screen bg-slate-50 text-slate-900">
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-6">
       <header className="mb-6 rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
-            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
-              <Image
-                src="https://www.uni-bielefeld.de/fakultaeten/medizin/fakultaet/arbeitsgruppen/allgemeinmedizin/forschung/target/Fly_Bild1.png"
-                alt="TARGET Logo"
-                width={64}
-                height={64}
-                className="h-full w-full object-contain"
-                priority
-              />
-            </div>
+  <div className="flex flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:justify-between">
+    <div className="flex items-center gap-4">
+      <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
+        <Image
+          src="https://www.uni-bielefeld.de/fakultaeten/medizin/fakultaet/arbeitsgruppen/allgemeinmedizin/forschung/target/Fly_Bild1.png"
+          alt="TARGET Logo"
+          width={64}
+          height={64}
+          className="h-full w-full object-contain"
+          priority
+        />
+      </div>
 
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">
-                TARGET-ADE App
-              </h1>
+      <h1 className="text-3xl font-bold tracking-tight text-slate-950">
+        TARGET-ADE App
+      </h1>
+    </div>
 
-              <p className="mt-1 text-base text-slate-600">
-              Dashboard zum GI-Blutungsrisiko und zur Medikationsüberprüfung              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={resetAssessment}
-            className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
-          >
-            <RefreshCw className="h-4 w-4" />
-            Bewertung zurücksetzen
-          </button>
-        </div>
-      </header>
+    <button
+      type="button"
+      onClick={resetAssessment}
+      className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+    >
+      <RefreshCw className="h-4 w-4" />
+      Bewertung zurücksetzen
+    </button>
+  </div>
+</header>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_380px]">
           <section className="space-y-6">
@@ -391,7 +386,7 @@ return {
               <SectionHeader
                 
 title="Hat Ihr/e Patient*in innerhalb der letzten 3 Monate NSAR eingenommen?"
-description="Wählen Sie die zutreffende Option aus, um die Risikobewertung fortzusetzen."/>
+/>
 
               <div className="mt-5">
                 <SegmentedChoice value={takesNSAIDs} onChange={setTakesNSAIDs} />
@@ -422,7 +417,7 @@ description="Wählen Sie die zutreffende Option aus, um die Risikobewertung fort
   />
 
   <RiskItem
-    label="Alter >60 Jahre "
+    label="Alter > 60 Jahre "
     checked={riskFactors.ageOver60to65}
     onChange={() => toggleRiskFactor("ageOver60to65")}
   />
@@ -1952,7 +1947,7 @@ const nonPharmaOptions: NonPharmaOption[] = [
     <div>
       <p className="font-semibold text-slate-900">Kontraindikation:</p>
       <p className="mt-1">
-        Das Training im Wasser ist möglicherweise für Patienten mit offenen
+        Das Training im Wasser ist möglicherweise für Patient*innen mit offenen
         Wunden nicht geeignet. Weitere Vorsichtsmaßnahmen bei Herz- und
         Lungenerkrankungen sollten von Fall zu Fall geprüft werden.
       </p>
@@ -2197,7 +2192,7 @@ firstPublished: "2021",
 
     <div>
       <p>
-        Der Zeitpunkt des Tragens hängt davon ab, wann der Patient*in Schmerzen verspürt
+        Der Zeitpunkt des Tragens hängt davon ab, wann des / der Patient*in Schmerzen verspürt
         (d. h. bei Belastung, in Ruhe oder beides), von den täglichen
         Aktivitäten und den Vorlieben des/der Patient*in.
       </p>
@@ -2295,7 +2290,7 @@ firstPublished: "2021",
     summary: (
   <div className="space-y-4">
     <p>
-      Anlegen von Tape oder Bandagen vor schmerzhaften Aktivitäten zur
+      Anlegen von Sporttapes oder Bandagen vor schmerzhaften Aktivitäten zur
       Entlastung schmerzhafter Weichteile.
     </p>
 
@@ -2313,7 +2308,7 @@ firstPublished: "2021",
         Sicherheit:
       </p>
       <p className="mt-1">
-        Ein Physiotherapeut sollte dem Patienten zeigen, wie Tapes und Bandagen
+        Ein/eine Physiotherapeut*in sollte dem/der Patient*in zeigen, wie Sporttapes und Bandagen
         adäquat selbst angelegt werden können. Da es zu minimalen
         Hautirritationen kommen kann, ist Hautpflege bei der Auswahl des Tapes,
         der Nutzung und der Entfernung empfohlen.
@@ -2420,8 +2415,7 @@ firstPublished: "2021",
   summary: (
   <div className="space-y-4">
     <p>
-      Achtsamkeitstraining und kognitive Verhaltenstherapie in Gruppensitzungen
-      zur Reduktion von Schmerz und Funktionsbeeinträchtigung.
+      Achtsamkeitstraining und kognitive Verhaltenstherapie in Gruppensitzungen zur Reduktion von Schmerzen und Funktionsbeeinträchtigungen.
     </p>
 
     <div>
