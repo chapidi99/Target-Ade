@@ -1,19 +1,29 @@
 "use client";
 
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
+
+import LoggedInPraxis from "../components/LoggedInPraxis";
+import LogoutButton from "../components/LogoutButton";
+
 import {
   Activity,
   AlertTriangle,
   CheckCircle2,
   CircleHelp,
+  ClipboardList,
+  Home,
   Pill,
+  Printer,
   RefreshCw,
   ShieldAlert,
   Stethoscope,
 } from "lucide-react";
-import { ClipboardList } from "lucide-react";
-import { Printer } from "lucide-react";
+
+
 
 type YesNo = boolean | null;
 
@@ -369,14 +379,35 @@ return {
       </h1>
     </div>
 
-    <button
-      type="button"
-      onClick={resetAssessment}
-      className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
-    >
-      <RefreshCw className="h-4 w-4" />
-      Bewertung zurücksetzen
-    </button>
+ <div className="flex flex-wrap items-center gap-3">
+  <LoggedInPraxis />
+
+  <button
+    type="button"
+    onClick={resetAssessment}
+    className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+  >
+    <RefreshCw className="h-4 w-4" />
+    Bewertung zurücksetzen
+  </button>
+
+  <Link
+    href="/"
+    className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+  >
+    <Home className="h-4 w-4" />
+    Startseite
+  </Link>
+<Link
+  href="/target-platform"
+  className="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+>
+  TARGET - ADE Platform
+</Link>
+  <LogoutButton
+  className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 text-rose-600 shadow-sm transition hover:border-rose-300 hover:bg-rose-100 hover:text-rose-700"
+/>
+</div>
   </div>
 </header>
 
@@ -789,15 +820,15 @@ function PatientMaterialsModal({
       url: "/Patientenmaterialien/Broschuere_Wie_kommt_es_zur_Multimedikation.pdf",
     },
     {
-      title: "Medikamente richtig einnehmen – Techniken",
+      title: "Broschüre – Medikamente richtig einnehmen (Techniken)",
       url: "/Patientenmaterialien/Medikamente_richtig_einnehmen_Techniken.pdf",
     },
     {
-      title: "Sichere Arzneimitteltherapie",
+      title: "Broschüre – Sichere Arzneimitteltherapie",
       url: "/Patientenmaterialien/sichere_Arzneimitteltherapie.pdf",
     },
     {
-      title: "Verhalten bei akuter Erkrankung",
+      title: "Broschüre – Verhalten bei akuter Erkrankung",
       url: "/Patientenmaterialien/Verhalten_bei_akuter_Erkrankung.pdf",
     },
   ];

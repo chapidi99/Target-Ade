@@ -1,3 +1,5 @@
+import LogoutButton from "./components/LogoutButton";
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,6 +77,10 @@ export default function HomePage() {
       <header className="bg-[#0a4279] pb-8 pt-4 sm:pt-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
           <div className="rounded-[1.25rem] bg-white px-4 py-3 shadow-[0_8px_24px_rgba(15,23,42,0.08)] sm:px-6 sm:py-4">
+
+<div className="mb-2 flex justify-end">
+    <LogoutButton />
+  </div>
             <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
               <div className="w-[180px] lg:w-[220px]">
                 <LogoLink {...logos.left} />
@@ -115,8 +121,7 @@ export default function HomePage() {
               Gesundheitsfachpersonen (Hausärzt*innen, Spezialist*innen,
               Apotheker*innen und MFAs) und Patient*innen entwickelt. Um Sie
               optimal auf die Studie vorzubereiten und Sie beim Absetzen von
-              Wirkstoffen, die das Risiko für GI-Blutungen erhöhen
-              (Deprescribing), bei der Überwachung ihrer Wirkung sowie bei der
+              Wirkstoffen (Deprescribing), die das Risiko für GI-Blutungen erhöhen, bei der Überwachung ihrer Wirkung sowie bei der
               Bereitstellung von Materialien zur Patient*innenedukation und zum
               Selbstmanagement zu unterstützen, haben wir auf dieser Plattform
               ein digitales Toolkit für Sie zusammengestellt. Über die direkten
@@ -130,14 +135,14 @@ export default function HomePage() {
     href="/target-app"
     className="inline-flex items-center rounded-2xl bg-sky-600 px-6 py-3 text-lg font-semibold text-white shadow-sm transition hover:bg-sky-700 hover:shadow-md"
   >
-    TARGET-App öffnen
+    TARGET-ADE App öffnen
   </Link>
 
   <Link
   href="/target-platform"
   className="inline-flex items-center rounded-2xl border border-sky-600 bg-white px-6 py-3 text-lg font-semibold text-sky-700 shadow-sm transition hover:bg-sky-50 hover:shadow-md"
 >
-  Zur TARGET Platform
+  Zur TARGET-ADE Platform
 </Link>
 </div>
           </div>

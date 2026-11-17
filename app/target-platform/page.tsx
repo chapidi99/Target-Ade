@@ -1,3 +1,7 @@
+import LoggedInPraxis from "../components/LoggedInPraxis";
+import LogoutButton from "../components/LogoutButton";
+
+
 import Link from "next/link";
 import {
   ClipboardCheck,
@@ -13,35 +17,62 @@ export default function TargetPlatformPage() {
     <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900">
 
       {/* Header */}
-      <header className="bg-[#0a4279]">
-        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
-                <Sparkles className="h-3.5 w-3.5" />
-                TARGET-ADE
-              </div>
-
-              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                TARGET Platform
-              </h1>
-
-              <p className="mt-3 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">
-                Zentrale Materialien und digitale Hilfen zur Vorbereitung,
-                Durchführung und Unterstützung der TARGET-ADE Studie.
-              </p>
-            </div>
-
-            <Link
-              href="/"
-              className="inline-flex w-fit items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-2 text-base font-semibold text-white transition hover:bg-white/20"
-            >
-              <Home className="h-4 w-4" />
-              Zur Startseite
-            </Link>
-          </div>
+      {/* Header */}
+<header className="bg-[#0a4279]">
+  <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
+    <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      
+      {/* Left side */}
+      <div>
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
+          <Sparkles className="h-3.5 w-3.5" />
+          TARGET-ADE
         </div>
-      </header>
+
+        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          TARGET - ADE Platform
+        </h1>
+
+        <p className="mt-3 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">
+          Zentrale Materialien und digitale Hilfen zur Vorbereitung,
+          Durchführung und Unterstützung der TARGET-ADE Studie.
+        </p>
+      </div>
+
+      {/* Right side */}
+      <div className="ml-auto flex flex-col items-end gap-2">
+        
+        {/* Logout above */}
+        <LogoutButton
+  className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-rose-300/40 bg-rose-500/20 text-rose-100 transition hover:bg-rose-500/30 hover:text-white"
+/>
+
+        {/* Navigation row */}
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <LoggedInPraxis
+            className="inline-flex items-center rounded-2xl border border-white/20 bg-white/10 px-4 py-2 text-base font-semibold text-white"
+          />
+
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-2 text-base font-semibold text-white transition hover:bg-white/20"
+          >
+            <Home className="h-4 w-4" />
+            Startseite
+          </Link>
+
+          <Link
+            href="/target-app"
+            className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-4 py-2 text-base font-semibold text-white transition hover:bg-white/20"
+          >
+            TARGET-ADE App
+          </Link>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
 
       {/* Intro */}
       <section className="mx-auto max-w-7xl px-6 py-10 lg:px-10">
@@ -51,7 +82,7 @@ export default function TargetPlatformPage() {
           </h2>
 
           <p className="mt-3 text-lg leading-8 text-slate-600">
-            Wählen Sie den Bereich aus, den Sie benötigen. Die Plattform
+            Die Plattform
             bündelt Materialien für die Vorbereitung auf die Studie sowie
             Informationsmaterialien für Patient*innen.
           </p>
@@ -95,7 +126,7 @@ export default function TargetPlatformPage() {
           <FileText className="h-5 w-5 shrink-0 text-blue-600" />
 
           <span className="text-lg font-semibold text-slate-700">
-            GCP-konforme Studiendurchführung: Studienablauf und studienbezogene Dokumente
+            Einführungsschulung
           </span>
         </div>
 
@@ -114,7 +145,7 @@ export default function TargetPlatformPage() {
           <FileText className="h-5 w-5 shrink-0 text-blue-600" />
 
           <span className="text-lg font-semibold text-slate-700">
-            Flyer zur Patientenrekrutierung
+            Patientenrekrutierung: Flyer TARGET-ADE
           </span>
         </div>
 
@@ -132,7 +163,7 @@ export default function TargetPlatformPage() {
           <FileText className="h-5 w-5 shrink-0 text-blue-600" />
 
           <span className="text-lg font-semibold text-slate-700">
-            Infoblatt zur Studienteilnahme
+            Patientenrekrutierung: Flyer Wartezimmer
           </span>
         </div>
 
@@ -168,7 +199,7 @@ export default function TargetPlatformPage() {
           <FileText className="h-5 w-5 shrink-0 text-blue-600" />
 
           <span className="text-lg font-semibold text-slate-700">
-            Rekrutierungsgespräch mit Patient*innen
+            Patientenrekrutierung: Leitfaden zur Ansprache
           </span>
         </div>
 
@@ -251,7 +282,7 @@ export default function TargetPlatformPage() {
         <div className="flex items-center gap-3">
           <FileText className="h-5 w-5 shrink-0 text-emerald-600" />
           <span className="text-lg font-semibold text-slate-700">
-            Medikamente richtig einnehmen – Techniken
+            Broschüre – Medikamente richtig einnehmen (Techniken)
           </span>
         </div>
 
@@ -267,7 +298,7 @@ export default function TargetPlatformPage() {
         <div className="flex items-center gap-3">
           <FileText className="h-5 w-5 shrink-0 text-emerald-600" />
           <span className="text-lg font-semibold text-slate-700">
-            sichere_Arzneimitteltherapie
+            Broschüre – Sichere Arzneimitteltherapie
           </span>
         </div>
 
@@ -283,7 +314,7 @@ export default function TargetPlatformPage() {
         <div className="flex items-center gap-3">
           <FileText className="h-5 w-5 shrink-0 text-emerald-600" />
           <span className="text-lg font-semibold text-slate-700">
-            Verhalten bei akuter Erkrankung
+            Broschüre – Verhalten bei akuter Erkrankung
           </span>
         </div>
 
@@ -300,13 +331,7 @@ export default function TargetPlatformPage() {
         </div>
 
         {/* Hint Section */}
-        <div className="mt-10 rounded-3xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
-          <p className="text-base leading-6 text-slate-600">
-            Weitere Bereiche und Materialien können schrittweise ergänzt werden.
-            Die Plattform ist so aufgebaut, dass neue Dokumente, Links und
-            digitale Werkzeuge flexibel integriert werden können.
-          </p>
-        </div>
+        
       </section>
     </main>
   );
