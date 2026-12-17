@@ -119,12 +119,10 @@ export default function HomePage() {
             <p className="text-lg leading-8 text-slate-600 sm:text-xl">
               Die TARGET-ADE Intervention wurde partizipativ mit
               Gesundheitsfachpersonen (Hausärzt*innen, Spezialist*innen,
-              Apotheker*innen und MFAs) und Patient*innen entwickelt. Um Sie
-              optimal auf die Studie vorzubereiten und Sie beim Absetzen von
-              Wirkstoffen (Deprescribing), die das Risiko für GI-Blutungen erhöhen, bei der Überwachung ihrer Wirkung sowie bei der
-              Bereitstellung von Materialien zur Patient*innenedukation und zum
-              Selbstmanagement zu unterstützen, haben wir auf dieser Plattform
-              ein digitales Toolkit für Sie zusammengestellt. Über die direkten
+              Apotheker*innen und MFAs) und Patient*innen entwickelt. 
+              Um Sie optimal auf die Studienteilnahme vorzubereiten und bei der Umsetzung 
+              der Studienintervention zu unterstützen, haben wir auf dieser Plattform ein
+              digitales Toolkit für Sie zusammengestellt. Dieses umfasst Hilfestellungen zum Absetzen von Wirkstoffen, die das Risiko für gastrointestinale Blutungen erhöhen, zur Überwachung der Auswirkungen des Absetzens sowie Materialien zur Patient*innenedukation und zur Förderung des Selbstmanagements. Über die direkten
               Links gelangen Sie zu den jeweiligen Dokumenten. Wir empfehlen
               Ihnen, sich direkt zu Beginn alles anzuschauen, um das Spektrum
               unserer Unterlagen kennenzulernen.
@@ -142,7 +140,7 @@ export default function HomePage() {
   href="/target-platform"
   className="inline-flex items-center rounded-2xl border border-sky-600 bg-white px-6 py-3 text-lg font-semibold text-sky-700 shadow-sm transition hover:bg-sky-50 hover:shadow-md"
 >
-  Zur TARGET-ADE Platform
+  Zur TARGET-ADE Plattform
 </Link>
 </div>
           </div>

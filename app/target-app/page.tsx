@@ -460,7 +460,7 @@ title="Hat Ihr/e Patient*in innerhalb der letzten 3 Monate NSAR eingenommen?"
   />
 
   <RiskItem
-    label="Gleichzeitige Gabe von niedrig dosiertem ASS (Acetylsalicylsäure)"
+    label="Gleichzeitige Gabe von niedrig dosiertem Acetylsalicylsäure (ASS)"
     checked={riskFactors.concomitantLowDoseASA}
     onChange={() => toggleRiskFactor("concomitantLowDoseASA")}
   />
@@ -705,6 +705,18 @@ title="Hat Ihr/e Patient*in innerhalb der letzten 3 Monate NSAR eingenommen?"
   </QuickAction>
 )}
 
+{takesNSAIDs === false && medicationBoxes.length > 0 && (
+  <QuickAction>
+    <button
+      type="button"
+      onClick={() => setShowPatientMaterialsModal(true)}
+      className="block w-full text-left text-lg font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900"
+    >
+      Patient*innenmaterialien
+    </button>
+  </QuickAction>
+)}
+
   {takesNSAIDs === true && nsaidMedicationBoxes.length === 0 && (
     <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500">
       
@@ -805,6 +817,28 @@ title="Hat Ihr/e Patient*in innerhalb der letzten 3 Monate NSAR eingenommen?"
   );
 }
 
+function printPatientPdf(url: string) {
+  const printWindow = window.open(url, "_blank");
+
+  if (!printWindow) {
+    alert(
+      "Das PDF konnte nicht geöffnet werden. Bitte erlauben Sie Pop-ups für diese Seite."
+    );
+    return;
+  }
+
+  printWindow.addEventListener(
+    "load",
+    () => {
+      setTimeout(() => {
+        printWindow.focus();
+        printWindow.print();
+      }, 500);
+    },
+    { once: true }
+  );
+}
+
 function PatientMaterialsModal({
   onClose,
 }: {
@@ -831,6 +865,11 @@ function PatientMaterialsModal({
       title: "Broschüre – Verhalten bei akuter Erkrankung",
       url: "/Patientenmaterialien/Verhalten_bei_akuter_Erkrankung.pdf",
     },
+
+    {
+  title: "Notfallplan",
+  url: "/Patientenmaterialien/Notfallplan.pdf",
+},
   ];
 
   return (
@@ -864,28 +903,55 @@ function PatientMaterialsModal({
         </div>
 
         <div className="space-y-3">
-          {patientMaterials.map((document) => (
-            <a
-              key={document.url}
-              href={document.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-lg font-semibold text-slate-800 transition hover:border-emerald-300 hover:bg-emerald-100"
-            >
-              <span className="flex items-center gap-3">
-                <span aria-hidden="true">📄</span>
-                {document.title}
-              </span>
+  {patientMaterials.map((document) => (
+    <div
+      key={document.url}
+      className="flex items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 transition hover:border-emerald-300 hover:bg-emerald-100"
+    >
+      {/* PDF öffnen */}
+      <a
+        href={document.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex min-w-0 flex-1 items-center gap-3 text-lg font-semibold text-slate-800"
+      >
+        <span aria-hidden="true">📄</span>
 
-              <span
-                aria-hidden="true"
-                className="shrink-0 text-slate-500"
-              >
-                ↗
-              </span>
-            </a>
-          ))}
-        </div>
+        <span>
+          {document.title}
+        </span>
+      </a>
+
+      {/* Buttons */}
+      <div className="flex shrink-0 items-center gap-2">
+
+        {/* Drucken */}
+        <button
+          type="button"
+          onClick={() => printPatientPdf(document.url)}
+          title={`${document.title} drucken`}
+          aria-label={`${document.title} drucken`}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-300 bg-white text-emerald-700 transition hover:bg-emerald-100"
+        >
+          <Printer className="h-4 w-4" />
+        </button>
+
+        {/* PDF öffnen */}
+        <a
+          href={document.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`${document.title} öffnen`}
+          aria-label={`${document.title} öffnen`}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-white hover:text-emerald-700"
+        >
+          ↗
+        </a>
+
+      </div>
+    </div>
+  ))}
+</div>
 
         <p className="mt-5 text-sm leading-6 text-slate-500">
           Die Dokumente werden als PDF in einem neuen Browser-Tab geöffnet.
